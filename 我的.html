@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>新电途-我的</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f5f7fa;
+    }
+
+    header {
+      background-color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 99;
+    }
+
+    .header-icon {
+      width: 24px;
+      height: 24px;
+    }
+
+    .header-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .user-info {
+      background-color: #e8f8e6;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      border-radius: 8px;
+      margin: 8px;
+    }
+
+    .user-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: #ccc;
+      margin-right: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      font-size: 20px;
+    }
+
+    .user-phone {
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 4px;
+    }
+
+    .user-level {
+      font-size: 12px;
+      color: #999;
+    }
+
+    .coupon-card {
+      background-color: #fff;
+      padding: 12px 16px;
+      margin: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .coupon-text {
+      font-size: 14px;
+      color: #333;
+    }
+
+    .coupon-btn {
+      background-color: #73d632;
+      color: #fff;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+
+    .function-nav {
+      background-color: #fff;
+      padding: 12px 16px;
+      margin: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .function-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #333;
+    }
+
+    .function-item img {
+      width: 28px;
+      height: 28px;
+      margin-bottom: 4px;
+    }
+
+    .function-item span {
+      font-size: 12px;
+    }
+
+    .companion-section {
+      background-color: #fff;
+      padding: 12px 16px;
+      margin: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+    }
+
+    .companion-title {
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    .companion-data {
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+    }
+
+    .data-item {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .data-item .num {
+      font-size: 16px;
+      font-weight: bold;
+      display: block;
+    }
+
+    .more-function {
+      background-color: #fff;
+      padding: 12px 16px;
+      margin: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .more-function-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #333;
+    }
+
+    .more-function-item img {
+      width: 28px;
+      height: 28px;
+      margin-bottom: 4px;
+    }
+
+    .more-function-item span {
+      font-size: 12px;
+    }
+
+    .car-info {
+      background-color: #fff;
+      padding: 12px 16px;
+      margin: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .car-info-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .car-icon {
+      width: 30px;
+      height: 30px;
+      margin-right: 8px;
+    }
+
+    .car-license {
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 4px;
+    }
+
+    .car-tip {
+      font-size: 12px;
+      color: #999;
+    }
+
+    .car-auth-btn {
+      background-color: #333;
+      color: #fff;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: #fff;
+      box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 8px 0;
+    }
+
+    .bottom-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #333;
+    }
+
+    .bottom-nav-item img {
+      width: 24px;
+      height: 24px;
+      margin-bottom: 4px;
+    }
+
+    .bottom-nav-item span {
+      font-size: 12px;
+    }
+
+    .scan-btn {
+      position: fixed;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 56px;
+      height: 56px;
+      background-color: #000;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+    }
+
+    .scan-btn img {
+      width: 30px;
+      height: 30px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 头部 -->
+  <header>
+   
+    <div class="header-title">新电途-我的</div>
+  
+  </header>
+
+  <!-- 用户信息 -->
+  <div class="user-info">
+    <div class="user-avatar">
+      <!-- 模拟头像，实际可替换为真实图片 -->
+      <span>头</span>
+    </div>
+    <div>
+      <div class="user-phone">185****2397</div>
+      <div class="user-level">V1</div>
+    </div>
+  </div>
+
+  <!-- 优惠券、权益卡 -->
+  <div class="coupon-card">
+    <div>
+      <span class="coupon-text">0 优惠券</span>
+      <span class="coupon-text">0 权益卡</span>
+    </div>
+    <div>
+      <span class="coupon-text">畅充会员每月最高可省278元</span>
+      ¥2.9开通
+    </div>
+  </div>
+
+  <!-- 功能导航 -->
+  <div class="function-nav">
+    <a href="#" class="function-item">
+      
+      <a href="订单列表.html"<span>我的订单</span>
+    </a >
+    <a href="#" class="function-item">
+     
+      <span>车辆认证</span>
+    </a >
+    <a href="#" class="function-item">
+     
+      <span>收藏场站</span>
+    </a >
+    <a href="#" class="function-item">
+     
+      <span>浏览历史</span>
+    </a >
+  </div>
+
+  <!-- 新电途陪伴 -->
+  <div class="companion-section">
+    <div class="companion-title">新电途陪伴您1天</div>
+    <div class="companion-data">
+      <div class="data-item">
+        <span class="num">0</span>
+        <span>充电度数（度）</span>
+      </div>
+      <div class="data-item">
+        <span class="num">0</span>
+        <span>充电金额（元）</span>
+      </div>
+      <div class="data-item">
+        <span class="num">0</span>
+        <span>优惠金额（元）</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 更多功能 -->
+  <div class="more-function">
+    <a href="#" class="more-function-item">
+     
+      <span>双充申请</span>
+    </a >
+    <a href="#" class="more-function-item">
+      
+      <span>加入我们</span>
+    </a >
+    <a href="#" class="more-function-item">
+     
+      <span>我的发票</span>
+    </a >
+    <a href="#" class="more-function-item">
+    
+      <span>电桩商城</span>
+    </a >
+  </div>
+
+  <!-- 我的爱车 -->
+  <div class="car-info">
+    <div class="car-info-left">
+      
+      <div>
+        <div class="car-license">陕AAJ6644</div>
+        <div class="car-tip">首次认证车辆得50-300成长值</div>
+      </div>
+    </div>
+    去认证
+  </div>
+
+  <!-- 底部扫码按钮 -->
+  <div class="scan-btn">
+   
+  </div>
+
+  <!-- 底部导航 -->
+  <div class="bottom-nav">
+    <a href="#" class="bottom-nav-item">
+    
+      <a href="主页.html"<span>首页</span>
+    </a >
+    <a href="#" class="bottom-nav-item">
+     
+      <span>找桩</span>
+    </a >
+    <a href="#" class="bottom-nav-item">
+   
+      <span>会员</span>
+    </a >
+    <a href="#" class="bottom-nav-item">
+      
+      <a href="我的.html"<span>我的</span>
+    </a >
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>新电途 - 首页</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f5f7fa;
+    }
+
+    header {
+      background-color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 99;
+    }
+
+    .header-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .header-search {
+      display: flex;
+      align-items: center;
+      background-color: #f5f7fa;
+      border-radius: 8px;
+      padding: 6px 10px;
+      flex: 1;
+      margin: 0 12px;
+    }
+
+    .header-search input {
+      border: none;
+      outline: none;
+      background-color: transparent;
+      font-size: 14px;
+      color: #666;
+      margin-left: 6px;
+      width: 100%;
+    }
+
+    .header-icons {
+      width: 24px;
+      height: 24px;
+    }
+
+    .banner {
+      background-color: #fff;
+      padding: 12px 16px;
+      margin-top: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+    }
+
+    .banner-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-around;
+    }
+
+    .banner-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 20%;
+      text-align: center;
+    }
+
+    .banner-item img {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 4px;
+    }
+
+    .banner-item span {
+      font-size: 12px;
+      color: #333;
+    }
+
+    .activity-banner {
+      background-color: #fff;
+      padding: 12px;
+      margin-top: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+    }
+
+    .activity-banner img {
+      width: 100%;
+      border-radius: 4px;
+    }
+
+    .invite-section {
+      background-color: #fff;
+      padding: 12px 16px;
+      margin-top: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .invite-text {
+      font-size: 14px;
+      color: #333;
+    }
+
+    .invite-btn {
+      background-color: #ff5722;
+      color: #fff;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+
+    .filter-bar {
+      background-color: #fff;
+      padding: 12px 16px;
+      margin-top: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-item {
+      font-size: 14px;
+      color: #333;
+      padding: 6px 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .filter-item.active {
+      background-color: #ff5722;
+      color: #fff;
+      border-color: #ff5722;
+    }
+
+    .station-list {
+      margin-top: 8px;
+    }
+
+    .station-item {
+      background-color: #fff;
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .station-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 4px;
+    }
+
+    .station-info {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 4px;
+    }
+
+    .station-price {
+      font-size: 14px;
+      color: #ff5722;
+      margin-bottom: 4px;
+    }
+
+    .station-tag {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .tag-item {
+      font-size: 12px;
+      color: #fff;
+      background-color: #4caf50;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .station-parking {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: #fff;
+      box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 8px 0;
+    }
+
+    .bottom-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #333;
+    }
+
+    .bottom-nav-item img {
+      width: 24px;
+      height: 24px;
+      margin-bottom: 4px;
+    }
+
+    .bottom-nav-item span {
+      font-size: 12px;
+    }
+
+    .scan-btn {
+      position: fixed;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 56px;
+      height: 56px;
+      background-color: #ff5722;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+    }
+
+    .scan-btn img {
+      width: 30px;
+      height: 30px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 头部区域 -->
+  <header>
+    <div class="header-title">新电途 到哪都能充</div>
+    <div class="header-search">
+     
+      <input type="text" placeholder="搜索场站或目的地">
+    </div>
+    
+  </header>
+
+  <!-- 城市选择（简化，实际可做交互） -->
+  <div style="padding:12px 16px;font-size:14px;color:#333;">
+    西安市 ▼
+  </div>
+
+  <!-- 功能banner -->
+  <div class="banner">
+    <div class="banner-nav">
+      <div class="banner-item">
+         
+        <span>畅充会员</span>
+      </div>
+      <div class="banner-item">
+      
+        <span>邀请有礼</span>
+      </div>
+      <div class="banner-item">
+        
+        <span>微信社群</span>
+      </div>
+      <div class="banner-item">
+       
+        <span>申卡有礼</span>
+      </div>
+      <div class="banner-item">
+       
+        <span>组团充电</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 活动banner -->
+  <div class="activity-banner">
+    
+  </div>
+
+  <!-- 邀请 section -->
+  <div class="invite-section">
+    <div class="invite-text">邀新/老用户充电领15元券包 多邀多得</div>
+    去邀请
+  </div>
+
+  <!-- 筛选栏 -->
+  <div class="filter-bar">
+    <div class="filter-item active">综合排序</div>
+    <div class="filter-item">停车费</div>
+    <div class="filter-item">充电速度</div>
+    <div class="filter-item">筛选</div>
+    <div class="filter-item">会员特惠</div>
+    <div class="filter-item">组团</div>
+    <div class="filter-item">不限车高</div>
+    <div class="filter-item">不限车长</div>
+    <div class="filter-item">洗手</div>
+  </div>
+
+  <!-- 场站列表 -->
+  <div class="station-list">
+    <div class="station-item">
+      <div class="station-title">星星充电-六村堡立交充电站【二...】</div>
+      <div class="station-info">空调 | 饮用水 | 不限车高 | 休息室 | 洗手间</div>
+      <div class="station-price">¥0.8968/度</div>
+      <div class="station-tag">
+        <span class="tag-item">快</span>
+        <span class="tag-item">闲11/12</span>
+        <span class="tag-item">慢</span>
+        <span class="tag-item">闲9/12</span>
+      </div>
+      <div class="station-parking">免费停车:充电前绑定正确车牌且出站前完成订单支付</div>
+    </div>
+    <div class="station-item">
+      <div class="station-title">星星充电-六村堡立交充电站【一...】</div>
+      <div class="station-info">空调 | 饮用水 | 不限车高 | 休息室 | 洗手间</div>
+      <div class="station-price">¥0.8968/度</div>
+      <div class="station-tag">
+        <span class="tag-item">快</span>
+        <span class="tag-item">闲17/22</span>
+      </div>
+      <div class="station-parking">限时免费停车:充电...</div>
+    </div>
+  </div>
+
+  <!-- 底部扫码按钮 -->
+  <div class="scan-btn">
+   
+  </div>
+
+  <!-- 底部导航 -->
+  <div class="bottom-nav">
+    <a href="#" class="bottom-nav-item">
+      
+     <a href="主页.html"<span>首页</span>
+    </a >
+    <a href="#" class="bottom-nav-item">
+     
+      <span>找桩</span>
+    </a >
+    <a href="#" class="bottom-nav-item">
+     
+      <span>会员</span>
+    </a >
+    <a href="#" class="bottom-nav-item">
+      
+      <a href="我的.html"<span>我的</span>
+    </a >
+  </div>
+</body>
+
+<script>
+  // 简单模拟筛选点击切换状态，实际可扩展更多交互逻辑
+  const filterItems = document.querySelectorAll('.filter-item');
+  filterItems.forEach(item => {
+    item.addEventListener('click', () => {
+      filterItems.forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+    });
+  });
+</script>
+
+</html>

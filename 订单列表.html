@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新电途模拟网站</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f5f5f5;
+    }
+
+    header {
+      background-color: #fff;
+      padding: 10px 20px;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 999;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav h1 {
+      font-size: 20px;
+      color: #333;
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .nav-icons img {
+      width: 24px;
+      height: 24px;
+    }
+
+    .tab-bar {
+      background-color: #fff;
+      padding: 10px;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .tab-bar a {
+      text-decoration: none;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .tab-bar img {
+      width: 24px;
+      height: 24px;
+      margin-bottom: 5px;
+    }
+
+    .page {
+      display: none;
+      padding: 80px 20px 60px;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* 订单列表页样式 */
+    .order-list-header {
+      background-color: #fff;
+      padding: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+    }
+
+    .order-list-header .member-promote {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .order-list-header .member-promote h2 {
+      font-size: 18px;
+      color: #333;
+    }
+
+    .order-list-header .member-promote .btn {
+      background-color: #f00;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .order-list-header .member-benefit {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .charge-record {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #fff;
+      padding: 10px 15px;
+      box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .charge-record .record-info {
+      flex: 1;
+    }
+
+    .charge-record .record-info h3 {
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .charge-record .record-info p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 3px;
+    }
+
+    .charge-record .amount {
+      font-size: 16px;
+      color: #f00;
+      font-weight: bold;
+    }
+
+    /* 订单详情页样式（同之前示例，可根据需求调整） */
+    .order-header {
+      background-color: #c3f73a;
+      color: #000;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .order-header h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .order-header p {
+      font-size: 14px;
+    }
+
+    .park-info,
+    .member-promotion,
+    .station-name {
+      background-color: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .park-info p,
+    .member-promotion p,
+    .station-name p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 5px;
+    }
+
+    .member-promotion button {
+      background-color: #ff6600;
+      color: #fff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .cost-details {
+      background-color: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .cost-details h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .cost-details .total {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .cost-details .total span {
+      font-weight: bold;
+      color: #f00;
+    }
+
+    .cost-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .back-home {
+      position: fixed;
+      bottom: 70px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      background-color: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      color: #333;
+    }
+
+    /* 我的页面样式（同之前示例，可根据需求调整） */
+    .profile-header {
+      display: flex;
+      align-items: center;
+      background-color: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .profile-header img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      margin-right: 15px;
+    }
+
+    .profile-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .profile-info .phone {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .profile-info .level {
+      font-size: 14px;
+      color: #999;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      background-color: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-item p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 5px;
+    }
+
+    .stat-item span {
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .function-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      background-color: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .function-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #333;
+    }
+
+    .function-item img {
+      width: 30px;
+      height: 30px;
+      margin-bottom: 5px;
+    }
+
+    .function-item span {
+      font-size: 14px;
+    }
+
+    .car-info {
+      background-color: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .car-info p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 5px;
+    }
+
+    .car-info button {
+      background-color: #c3f73a;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <h1>新电途</h1>
+      <div class="nav-icons">
+        <!-- 可替换为实际图标 -->
+        
+      </div>
+    </nav>
+  </header>
+
+  <div class="tab-bar">
+    <a href=" " class="tab-link">
+     
+      <a href="主页.html"<span>首页</span>
+    </a >
+    <a href="#order-list" class="tab-link active">
+     
+      <span>订单列表</span>
+    </a >
+    <a href="#scan-charge" class="tab-link scan-link">
+    
+    </a >
+    <a href="#member" class="tab-link">
+      
+      <span>会员</span>
+    </a >
+    <a href="#mine" class="tab-link">
+     
+      <a href="我的.html"<span>我的</span>
+    </a >
+  </div>
+
+  <!-- 订单列表页 -->
+  <div id="order-list" class="page active">
+    <div class="order-list-header">
+      <div class="member-promote">
+        <h2>成为畅充会员每月省278元</h2>
+        去开通
+      </div>
+      <div class="member-benefit">尊享5大会员权益</div>
+    </div>
+    <div class="charge-record" onclick="showOrderDetail()">
+      <div class="record-info">
+        <a href="订单详细.html"<span><h3>曲江和众城阅充电站</h3>
+        <p>电量：54.300度 | 时长：1时-分</p >
+        <p>订单：20250822092636775106</p >
+        <p>2025-08-22</p >
+      </div>
+      <div class="amount">¥57.56</div>
+	  </div></span>
+</a>
+    <button id="invoiceBtn">开发票</button>
+  </div>
+
+  <!-- 订单详情页 -->
+  <div id="order-detail" class="page">
+    <div class="order-header">
+      <h2>新电途-订单详情</h2>
+      <p>订单未完成</p >
+      <p>充电就上新电途，到哪都能充</p >
+    </div>
+    <div class="park-info">
+      <h2>限时免费停车</h2>
+      <p>陕AAJ6644</p >
+    </div>
+    <div class="member-promotion">
+      <h2>开通会员限时加赠8元专属充电券包</h2>
+      <p>每月最高可省298元</p >
+      <button>¥1.9开通</button>
+    </div>
+    <div class="station-name">
+      <h2>曲江和众城阅充电站</h2>
+      <p>订单总额：<span class="total">¥57.56</span> （已减¥5.43）</p >
+    </div>
+    <div class="cost-details">
+      <h3>费用明细</h3>
+      <div class="cost-item">
+        <span>汽车充电（电费）</span>
+        <span>¥30.41</span>
+      </div>
+      <div class="cost-item">
+        <span>09:26-09:29</span>
+        <span>¥1.29</span>
+      </div>
+      <div class="cost-item">
+        <span>09:30-09:59</span>
+        <span>¥22.74</span>
+      </div>
+      <div class="cost-item">
+        <span>10:00-10:26</span>
+        <span>¥6.38</span>
+      </div>
+      <div class="cost-item">
+        <span>服务费</span>
+        <span>¥32.58</span>
+      </div>
+      <div class="cost-item">
+        <span>09:26-09:29</span>
+        <span>¥1.30</span>
+      </div>
+      <div class="cost-item">
+        <span>09:30-09:59</span>
+        <span>¥24.44</span>
+      </div>
+      <div class="cost-item">
+        <span>10:00-10:26</span>
+        <span>¥6.84</span>
+      </div>
+      <div class="cost-item">
+        <span>普通用户优惠</span>
+        <span>-¥5.43</span>
+      </div>
+      <div class="cost-item">
+        <span>09:26-09:29时段优惠</span>
+        <span>-¥0.22</span>
+      </div>
+      <div class="cost-item">
+        <span>09:30-09:59时段优惠</span>
+        <span>-¥4.07</span>
+      </div>
+      <div class="cost-item">
+        <span>10:00-10:

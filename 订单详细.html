@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新电途订单详情</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            background: linear-gradient(to bottom right, #c3f73a, #f2ff80);
+            padding: 15px;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            color: #000;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #333;
+            margin-top: 5px;
+        }
+
+        .section {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .section h2 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .park-info,
+        .member-promote,
+        .station,
+        .cost {
+            margin-bottom: 10px;
+        }
+
+        .park-info p,
+        .member-promote p,
+        .station p,
+        .cost p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .member-promote .btn {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 5px 10px;
+            background-color: #ff6600;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .cost .total {
+            font-weight: bold;
+            color: #e60000;
+        }
+
+        .cost .detail {
+            margin-top: 5px;
+        }
+
+        .cost .detail span {
+            display: inline-block;
+            width: 48%;
+        }
+
+        .back-btn {
+            display: block;
+            width: 100px;
+            text-align: center;
+            padding: 8px 0;
+            background-color: #c3f73a;
+            color: #000;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+            margin: 10px auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- 头部区域 -->
+        <div class="header">
+            <h1>新电途-订单详情</h1>
+            <p>订单未完成</p >
+        </div>
+
+        <!-- 限时免费停车 -->
+        <div class="section">
+            <h2>限时免费停车</h2>
+            <p>陕AAJ6644</p >
+        </div>
+
+        <!-- 会员推广 -->
+        <div class="section">
+            <h2>开通会员限时加赠8元专属充电券包</h2>
+            <p>每月最高可省298元</p >
+            ¥1.9开通
+        </div>
+
+        <!-- 充电站信息 -->
+        <div class="section">
+            <h2>曲江和众城阅充电站</h2>
+            <p>订单总额：<span class="total">¥57.56</span> （已减¥5.43）</p >
+        </div>
+
+        <!-- 费用明细 -->
+        <div class="section">
+            <h2>费用明细</h2>
+            <div class="cost">
+                <p><strong>汽车充电（电费）</strong></p >
+                <div class="detail">
+                    <span>09:26 - 09:29：¥1.29</span>
+                    <span>09:30 - 09:59：¥22.74</span>
+                    <span>10:00 - 10:26：¥6.38</span>
+                </div>
+            </div>
+            <div class="cost">
+                <p><strong>服务费</strong></p >
+                <div class="detail">
+                    <span>09:26 - 09:29：¥1.30</span>
+                    <span>09:30 - 09:59：¥24.44</span>
+                    <span>10:00 - 10:26：¥6.84</span> 
+                </div>
+            </div>
+            <div class="cost">
+                <p><strong>普通用户优惠</strong></p >
+                <div class="detail">
+                    <span>09:26 - 09:29时段优惠：-¥0.22</span>
+                    <span>09:30 - 09:59时段优惠：-¥4.07</span>
+                    <span>10:00 - 10:26时段优惠：-¥1.14</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 返回按钮 -->
+        <a href="订单列表.html">返回我的订单</a>
+    </div>
+</body>
+
+</html>
